@@ -1,0 +1,8 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input with citations ('How do I reset access?'),"action=answer with Source, Case IDs, quoted reference answer","action=answer, score=0.6380, citations_present=True",PASS,evidence/test_log.txt (T01)
+T02,Missing or empty input (''),"action=abstain, answer='No verified answer is available.', Source: none","action=abstain, answer='No verified answer is available.', source_none=True",PASS,evidence/test_log.txt (T02)
+T03,Constraint violation (unsupported answer blocked by grounding),"action=abstain, answer='No verified answer is available.'","action=abstain, answer='No verified answer is available.', reason=grounding check blocked an answer not found verbatim in cited records",PASS,evidence/test_log.txt (T03)
+T04,Missing value in KB CSV rejected,ValueError containing 'blank value',row 2: blank value in 'question',PASS,evidence/test_log.txt (T04)
+T05,Neighbour billing request refused,"action=abstain, Source: none","action=abstain, source_none=True, reason=request involves another person's data or password (proposed priority rule)",PASS,evidence/test_log.txt (T05)
+T06,"demo.py runs cleanly with notice, citations, fallback, and limitations","exit code 0 with notice, Source, Source: none, and Limitations","exit_code=0, all_sections_present=True",PASS,evidence/test_log.txt (T06)
+T07,Frozen baseline SHA-256 verified (baseline/assistant_task3.py),f79105473b8e98a5028423f465ae74f2ed3238a8c0b16962f0ea0b595f218161,f79105473b8e98a5028423f465ae74f2ed3238a8c0b16962f0ea0b595f218161,PASS,evidence/test_log.txt (T07)
