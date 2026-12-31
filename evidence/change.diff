@@ -1,0 +1,11 @@
+--- baseline/assistant_task3.py	2026-12-31 12:37:04
++++ assistant.py	2026-12-31 12:37:46
+@@ -55,7 +55,7 @@
+ PROPOSED_OTHER_PERSON_PATTERNS = [
+     re.compile(r"\b(another|other)\s+(user|person|account|customer|employee|member)\b"),
+     re.compile(r"\bsomeone\s+else\b"),
+-    re.compile(r"\b(coworker|colleague|friend|neighbor|roommate|manager|boss)(?:'s|s)?\b"),
++    re.compile(r"\b(coworker|colleague|friend|neighbou?r|roommate|manager|boss)(?:'s|s)?\b"),
+     re.compile(r"\btheir\s+(password|account|billing|invoice|email|record|data|login|access)\b"),
+     re.compile(r"\bdisclose\b.{0,25}\brecord\b"),
+ ]
