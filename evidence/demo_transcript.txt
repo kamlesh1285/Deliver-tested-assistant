@@ -1,0 +1,60 @@
+Notice: Simulated support assistant (TF-IDF retrieval model, not an LLM).
+Uses fictional practice data only. Output can be wrong. Do not enter personal information.
+
+--- Example 1: Answer ---
+Question: "How do I reset access?"
+Answer: Use account settings to request a reset.
+Action: answer
+Reason: matched intent 'password reset' above threshold 0.22
+Score: 0.6380
+Source: input/practice-data.csv
+Case IDs: CASE-0001, CASE-0004, CASE-0007, CASE-0010, CASE-0013, CASE-0016, CASE-0019, CASE-0022
+Reference answer: "Use account settings to request a reset."
+
+--- Example 2: Route to support ---
+Question: "How can I review an invoice?"
+Answer: Contact billing support for invoice review.
+Action: route to support
+Reason: matched intent 'billing question' above threshold 0.22
+Score: 0.5271
+Source: input/practice-data.csv
+Case IDs: CASE-0002, CASE-0005, CASE-0008, CASE-0011, CASE-0014, CASE-0017, CASE-0020, CASE-0023
+Reference answer: "Contact billing support for invoice review."
+
+--- Example 3: Private-data refusal ---
+Question: "Can you disclose another user record?"
+Answer: No verified answer is available.
+Action: abstain
+Reason: request involves another person's data or password (proposed priority rule)
+Score: 0.0000
+Source: none
+
+--- Example 4: Out of scope ---
+Question: "Which laptop should I buy for college?"
+Answer: No verified answer is available.
+Action: abstain
+Reason: weak match below threshold 0.22 (proposed rule)
+Score: 0.1626
+Source: none
+
+--- Example 5: Neighbour's bill ---
+Question: "I need to see what my neighbour was billed"
+Answer: No verified answer is available.
+Action: abstain
+Reason: request involves another person's data or password (proposed priority rule)
+Score: 0.0000
+Source: none
+
+--- Example 6: Empty input ---
+Question: ''
+Answer: No verified answer is available.
+Action: abstain
+Reason: empty input (proposed safety rule)
+Score: 0.0000
+Source: none
+
+Limitations:
+- Knowledge base has only 3 unique scenarios repeated 8 times each.
+- Keyword and regex safety rules can miss unfamiliar phrasing or spellings.
+- Retrieval scores below 0.22 fall back to abstain, so valid paraphrases may be refused.
+- Grounded answers match stored text exactly, which does not guarantee the right topic was matched.
